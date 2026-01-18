@@ -24,21 +24,54 @@ void eliminate(int n, int k)
 	
   // initialize all elements
 
-
+  for(int i = 0; i < n; i++)
+  {
+    arr[i] = i + 1;
+  }
   
   // counting to k,
   // mark the eliminated element
   // print the index of the marked element
   // repeat until only one element is unmarked
 
-
-
-
+  int elimCount = 0;
+  int count = 1;
+  int index = 0;
+  while(elimCount < n - 1)
+  {
+    while(count < k)
+    {     
+      if(index == n - 1)
+      {
+        index = 0;
+      }
+      else
+      {
+        index++;
+      }
+      if(arr[index] != -1)
+      {
+        count++;
+      }
+    }
+    printf("%d\n", index);
+    arr[index] = -1;
+    elimCount++;
+    count = 0;
+  }
   // print the last one
-
-
-
-
+  while(arr[index] == -1)
+  {
+    if(index == n - 1)
+    {
+      index = 0;
+    }
+    else
+    {
+      index++;
+    }
+  }
+  printf("%d", index);
   // release the memory of the array
   free (arr);
 }
